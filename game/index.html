@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timberworks — Physics Sandbox Workshop</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark">TW</span>
+      <span id="brand-name">TIMBERWORKS</span>
+      <span id="brand-sub">physics sandbox workshop</span>
+    </div>
+    <nav id="scene-tabs" aria-label="Challenges">
+      <button class="scene-tab active" data-scene="gorge">1 · Gorge Crossing</button>
+      <button class="scene-tab" data-scene="beacon">2 · Beacon Tower</button>
+      <button class="scene-tab" data-scene="basket">3 · Catapult Post</button>
+      <button class="scene-tab" data-scene="yard">Free Yard</button>
+    </nav>
+    <div id="top-actions">
+      <button id="btn-build" class="mode-btn active">Build</button>
+      <button id="btn-run" class="mode-btn run">Run ▶</button>
+      <button id="btn-reset" class="ghost-btn">Reset</button>
+      <button id="btn-clear" class="ghost-btn">Clear</button>
+      <button id="btn-help" class="ghost-btn">?</button>
+    </div>
+  </header>
+
+  <div id="objective-bar">
+    <span id="objective-label">Objective</span>
+    <span id="objective-text">Bridge the gorge and drive the crate cart to the flag.</span>
+    <span id="objective-progress"></span>
+    <span id="hud-parts">Parts 0 / par 14</span>
+    <span id="hud-score">Score 0</span>
+    <span id="hud-mode">BUILD — physics paused</span>
+  </div>
+
+  <main id="stage-wrap">
+    <canvas id="stage" width="1280" height="600"></canvas>
+    <div id="result-overlay" hidden>
+      <div id="result-card">
+        <h2 id="result-title">Delivery complete!</h2>
+        <div id="result-stars">★ ★ ★</div>
+        <ul id="result-lines"></ul>
+        <div id="result-total"></div>
+        <div id="result-buttons">
+          <button id="btn-again">Build again</button>
+          <button id="btn-next">Next challenge</button>
+        </div>
+      </div>
+    </div>
+    <div id="help-overlay" hidden>
+      <div id="help-card">
+        <h2>How to play</h2>
+        <p><b>Build mode</b> pauses physics. Pick a part, aim with the mouse,
+        rotate with the wheel or Q/E, click to place. G toggles grid snap,
+        M cycles material (wood, stone, steel).</p>
+        <p><b>Bolt</b> joins two parts where you click them. <b>Rope</b> ties
+        two points. <b>Pin</b> anchors a part to the world. Wheels bolt
+        themselves to any part they overlap and drive with A/D in Run mode.</p>
+        <p><b>Run mode</b> starts physics. Drive with A/D, grab parts with the
+        hand tool, click a barrel to detonate it, hold Shift for slow motion.
+        Space switches between Build and Run. Joints strain, glow red and
+        snap — break your build, improve it, test again.</p>
+        <button id="btn-close-help">Close</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="toolbar">
+    <div id="tool-row" role="toolbar" aria-label="Build tools"></div>
+    <div id="tool-side">
+      <button id="btn-material" title="Cycle material (M)">Material: Wood</button>
+      <button id="btn-grid" title="Toggle grid snap (G)">Grid: On</button>
+      <span id="angle-readout">Angle 0°</span>
+      <span id="tool-hint">Click to place · wheel rotates</span>
+    </div>
+  </footer>
+</div>
+<script src="vendor/matter.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
